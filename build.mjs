@@ -1,6 +1,6 @@
 // Production build. Uses only Node.js and leaves the editable site untouched.
 import {createHash} from 'node:crypto';
-import {readFileSync, mkdirSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, mkdirSync, writeFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
 
@@ -24,7 +24,19 @@ function script(name, code) {
   new Script(result, {filename: name});
   return version(name, result);
 }
-const before = text('index.html');
+// Keep the Word file out of Git. A source-only preview uses the live download.
+const resume = 'resume.docx';
+const liveResume = 'https://zubportfolio.vercel.app/' + resume;
+const input = process.env.PORTFOLIO_RESUME_FILE || resume;
+let resumeUrl = liveResume;
+if (process.env.PORTFOLIO_RESUME_FILE || existsSync(input) || process.env.VERCEL_ENV === 'production') {
+  const bytes = readFileSync(input);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),
+    '183a937bcf38a933ad1d4bc1a16c7b223406658bbc12fb14ab0a9c0e46ac703f', 'Unexpected Word résumé');
+  resumeUrl = emit(resume, bytes);
+  console.log('Verified Word résumé', bytes.length, 'bytes');
+}
+const before = text('index.html').replaceAll(liveResume, resumeUrl);
 const scenes = script('scenes.js', text('scenes.js'));
 const app = text('portfolio.js').replaceAll('./scenes.js', scenes);
 assert(app.includes(scenes), 'The scene loader needs its production URL');
@@ -48,7 +60,7 @@ emit('assets/social.jpg', readFileSync('assets/social.jpg'));
 
 assert.equal((html.match(/<script src=/g) || []).length, 1);
 assert(html.includes(main) && html.includes(css));
-assert.equal(html.split('download="' + pdf + '"').length - 1, 2);
+assert.equal(html.split('href="' + resumeUrl + '" download="resume___zubdomun(2).docx"').length - 1, 2);
 assert(files.get(pdf).subarray(0, 5).toString() === '%PDF-');
 const anchorList = doc => Array.from(doc.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), m => m[1]);
 assert.deepEqual(anchorList(html), anchorList(before));
@@ -63,4 +75,4 @@ const original = ['style.css','avatar.js','portfolio.js','scenes.js']
   .reduce((sum, file) => sum + readFileSync(file).length, 0);
 const packed = [css, main, scenes].reduce((sum, url) => sum + files.get(url.slice(2)).length, 0);
 console.log('CSS and JavaScript (raw bytes)', original, '->', packed);
-console.log('Generated', files.size, 'public files. Script syntax, local assets, links and PDF checks passed.');
+console.log('Generated', files.size, 'public files. Script syntax, local assets, links and résumé checks passed.');

@@ -3,6 +3,14 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/resume.docx",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment; filename=\"resume___zubdomun(2).docx\"" },
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, noarchive" }
+      ]
+    },
+    {
       "source": "/static/(.*)",
       "headers": [
         {

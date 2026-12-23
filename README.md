@@ -2,7 +2,7 @@
 
 A bilingual portfolio about enterprise networking, automation and AI. [Open the portfolio](https://zubportfolio.vercel.app/).
 
-The repository root is the complete static site. Run a local static server from this directory to preview it. No framework or build step is needed.
+The repository root is the editable site. Serve it locally to preview changes. For a production preview, run `node build.mjs` from the root with Node.js 22 or later, then serve `dist/`. No package installation is needed.
 
 ## Editing the portfolio
 
@@ -22,7 +22,11 @@ The repository root is the complete static site. Run a local static server from 
 
 ## Performance and rollback
 
-The main illustrations use AVIF with WebP fallbacks. Phones use smaller versions of the campus, coaching room and hill. Replace the AVIF files under new content-specific names when changing artwork, and update their sources in the page. Only those versioned images have long-lived browser caching. The project script loads as the reader approaches the scenes or follows a project link.
+Vercel runs `build.mjs` on each build. It combines the opening scripts, keeps the project scenes separate, and gives scripts, styles and illustrations filenames based on their contents. Browsers can reuse them until a file changes. The résumé and social preview keep their public URLs. The build checks script syntax, links, image references and the PDF, then reports the script and stylesheet sizes. Keep generated files out of Git.
+
+The main illustrations use AVIF with WebP fallbacks. Phones use smaller versions of the campus, coaching room and hill. When updating artwork, update all variants and their source references in the page. The project script loads as the reader approaches the scenes or follows a project link.
+
+[Optimized site before the automated build step](https://github.com/zubmkd95/zubportfolio/tree/saved/optimized-2026-12-23)
 
 [Original portfolio before optimization](https://github.com/zubmkd95/zubportfolio/tree/saved/portfolio-2026-12-23) · [Exact snapshot](https://github.com/zubmkd95/zubportfolio/commit/3d9a01b9bd58cfdba39ff49c9cc8b420f3dd87c3)
 

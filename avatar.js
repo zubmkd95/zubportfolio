@@ -2,7 +2,7 @@
 // To use a new portrait immediately, replace the file and set data-static on #avatar.
 (() => {
   const image = document.querySelector('#avatar');
-  const figure = image.parentElement;
+  const figure = image.closest?.('.figure') || image.parentElement;
   const hit = document.querySelector('.blink-target');
   const intro = document.querySelector('#main');
   const header = document.querySelector('.masthead');
@@ -16,7 +16,7 @@
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let rig, active=false, visible=false, loaded=false, zoomed=false, id=0;
   let x=0,y=0,aimX=0,aimY=0,last=0,moveAt=-1e5,nextLook=0,blinkAt=-1e5,blinkDue=0;
-  let touch=false, onButton=false, looking=false, idle=false, lastEyes='';
+  let touch=false, onButton=false, looking=false, idle=false, lastEyes='', pending=null, lastBody='';
 
   // Small independent plates keep the 3D model's geometry intact. Only the eyes need repainting.
   function layer(parent,left,top,w,h) {
@@ -122,7 +122,14 @@
     if(!active) return;
     id=requestAnimationFrame(animate);
     const dt=Math.min(85,now-last);
-    if(dt < (looking||onButton||now-blinkAt<200 ? 12:31)) return;
+    if(pending){
+      const {clientX,clientY}=pending;
+      pending=null;
+      if(touch&&clientY>intro.getBoundingClientRect().bottom)rest();
+      else point(clientX,clientY);
+    }
+    const tracking=(looking||onButton)&&now-moveAt<500;
+    if(dt < (tracking||now-blinkAt<200 ? 12:31)) return;
     last=now;
     if(!onButton && now-moveAt>3500 && now>=nextLook){
       idle=true;
@@ -132,7 +139,8 @@
     const k=1-Math.pow(idle?.958:.92,dt/16.67);
     x+=(aimX-x)*k;y+=(aimY-y)*k;
     const bob=Math.sin(now*.0017)*2.8;
-    rig.body.style.transform='rotate('+(x*1.05).toFixed(3)+'deg)';
+    const body='rotate('+(x*1.05).toFixed(3)+'deg)';
+    if(body!==lastBody)rig.body.style.transform=lastBody=body;
     rig.head.style.transform='translate('+pctX(x*8)+','+pctY(y*5+bob)+') rotate('+(x*3.3).toFixed(3)+'deg)';
     if(now>blinkDue) blink();
     const t=Math.max(0,(now-blinkAt)/174);
@@ -142,7 +150,7 @@
   function startStop() {
     const run=loaded && visible && !zoomed && !still.matches && !document.hidden;
     if(!run) {
-      active=false; cancelAnimationFrame(id);
+      pending=null; active=false; cancelAnimationFrame(id);
       if(rig) rig.frame.hidden=true;
       image.style.opacity='';
       hit.hidden=true;
@@ -166,22 +174,22 @@
     looking=true;idle=false;moveAt=performance.now();
   }
   function rest() {
+    pending=null;
     if(onButton) return;
     looking=false;idle=false;aimX=aimY=0;moveAt=performance.now();
   }
   for(const el of [intro,header]) {
-    el.addEventListener('pointermove', e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)},{passive:true});
+    el.addEventListener('pointermove', e=>{if(active&&!onButton&&e.pointerType!=='touch')pending=e},{passive:true});
     el.addEventListener('pointerleave',e=>{if(!touch)rest()});
     el.addEventListener('touchstart',e=>{touch=true;point(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
     el.addEventListener('touchmove',e=>{
-      const finger=e.touches[0];
-      if(finger.clientY>intro.getBoundingClientRect().bottom) rest();
-      else point(finger.clientX,finger.clientY);
+      if(active&&!onButton)pending=e.touches[0];
     },{passive:true});
     for(const evt of ['touchend','touchcancel'])el.addEventListener(evt,()=>{touch=false;rest()},{passive:true});
   }
   function lookAtWork(){
     if(!active)return;
+    pending=null;
     const b=work.getBoundingClientRect();
     onButton=false;point(b.left+b.width/2,b.top+b.height/2);onButton=true;
   }

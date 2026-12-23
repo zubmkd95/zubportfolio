@@ -9,17 +9,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zubayr Khan Domun — Network Analyst, Halifax">
   <meta property="og:description" content="I build AI projects and automate networks.">
-  <meta property="og:image" content="https://zubayr-khan-domun.curvedauk128.chatgpt.site/assets/social.jpg">
+  <meta property="og:image" content="https://zubportfolio.vercel.app/assets/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Zubayr holding an open laptop against a black background with green network lines.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" type="image/avif" href="./assets/zubayr-avatar-1086-77e21472d54a.avif" fetchpriority="high">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./campus.css">
   <script src="./avatar.js" defer></script>
   <script src="./portfolio.js" defer></script>
-  <script src="./campus.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#numbers">Skip introduction</a>
@@ -50,11 +49,11 @@
           <a href="#about" class="enter"><span>about me</span><svg viewBox="0 0 122 64" aria-hidden="true"><path d="M115 4Q94 54 62 32C38 14 73 7 61 35Q51 53 7 53m13-13L6 53l18 7"/></svg></a>
           <span class="halifax">Halifax, NS</span>
           <div class="portrait">
-            <!-- Replace this one poster and set data-static on the img to disable the custom gaze rig. -->
-            <div class="figure"><img id="avatar" width="1086" height="1448" alt="Zubayr in his black hoodie and round glasses, holding an open laptop toward you." src="./assets/zubayr-avatar.webp" fetchpriority="high"></div>
+            <!-- To swap the poster, replace the WebP, remove the AVIF source and preload, and set data-static on the img. -->
+            <div class="figure"><picture class="art"><source type="image/avif" srcset="./assets/zubayr-avatar-1086-77e21472d54a.avif"><img id="avatar" width="1086" height="1448" alt="Zubayr in his black hoodie and round glasses, holding an open laptop toward you." src="./assets/zubayr-avatar.webp" fetchpriority="high"></picture></div>
             <button class="blink-target" aria-label="Make Zubayr blink" hidden type="button"></button>
             <a class="glass" href="#about" aria-label="Read about me on the laptop"><div class="mini-desktop" aria-hidden="true">
-                <img class="pasture" alt="" src="./assets/hill.webp" width="1440" height="810">
+                <picture class="art"><source type="image/avif" media="(max-width: 600px)" srcset="./assets/hill-960-5bca2f39637c.avif"><source type="image/avif" srcset="./assets/hill-1440-223496a24b02.avif"><img fetchpriority="low" decoding="async" class="pasture" alt="" src="./assets/hill.webp" width="1440" height="810"></picture>
                 <div class="mini-frame"><div class="mini-title">Zubayr — Portfolio<span>×</span></div><div class="mini"></div></div>
                 <div class="mini-task"><span><svg viewBox="0 0 20 20" aria-hidden="true" class="tiny-mark"><path d="M2 3h7v7H2z" fill="#ff6030"/><path d="M11 1h7v7h-7z" fill="#9ad73b"/><path d="M2 12h7v7H2z" fill="#49adff"/><path d="M11 10h7v7h-7z" fill="#ffdb2b"/></svg><b>start</b></span><small>Portfolio</small><i>EN</i></div>
               </div></a>
@@ -122,7 +121,7 @@
 
           </div>
           <div class="film"><div class="campus-stage">
-  <img class="cm-town" src="./assets/campus.webp" width="944" height="887" loading="lazy" decoding="async" alt="An imaginary miniature campus with a clock tower and glowing green paths.">
+  <picture class="art"><source type="image/avif" media="(max-width: 600px)" srcset="./assets/campus-640-fa62cd18a137.avif"><source type="image/avif" srcset="./assets/campus-944-c0e39f716987.avif"><img class="cm-town" src="./assets/campus.webp" width="944" height="887" loading="lazy" decoding="async" alt="An imaginary miniature campus with a clock tower and glowing green paths."></picture>
   <svg class="cm-light" viewBox="0 0 944 887" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
       <!-- Raise green and lower blue only in cool tones. Warm stone keeps its original colour. -->
@@ -246,7 +245,7 @@
             <p>I coach a varsity eSports team. I’m also into gaming, K-pop and good food.</p>
           </div>
           <div class="film coaching">
-            <img src="./assets/coach.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Zubayr draws up a play on the board behind four players at their gaming PCs.">
+            <picture class="art"><source type="image/avif" media="(max-width: 600px)" srcset="./assets/coach-900-cdd3864daab0.avif"><source type="image/avif" srcset="./assets/coach-1440-ac3b81980878.avif"><img src="./assets/coach.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Zubayr draws up a play on the board behind four players at their gaming PCs."></picture>
             <svg class="play-lines" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g class="tactics">
                 <path pathLength="1" d="M975 316Q1007 307 1018 263C1038 176 1076 227 1103 175L1099 194M1103 175L1084 183"/>
@@ -389,7 +388,7 @@
   </main>
   <!-- The transparent middle of this shell leaves normal page scrolling intact. -->
   <div id="desktop" hidden inert>
-    <img class="pasture" alt="" src="./assets/hill.webp" width="1440" height="810">
+    <picture class="art"><source type="image/avif" media="(max-width: 600px)" srcset="./assets/hill-960-5bca2f39637c.avif"><source type="image/avif" srcset="./assets/hill-1440-223496a24b02.avif"><img fetchpriority="low" decoding="async" class="pasture" alt="" src="./assets/hill.webp" width="1440" height="810"></picture>
     <div class="xp-frame">
       <div class="xp-title"><span class="app-icon"></span><span>Zubayr — Portfolio</span>
         <a href="#top" class="exit" aria-label="Return to the avatar"><span aria-hidden="true">×</span></a>

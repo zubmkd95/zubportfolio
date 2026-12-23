@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" width="180" height="150">
+  <title>A miniature living room with a green sofa and a glowing lamp</title>
+  <defs>
+    <linearGradient id="wall" x2=".25" y2="1"><stop stop-color="#dcffe9"/><stop offset="1" stop-color="#6ccfa0"/></linearGradient>
+    <linearGradient id="seat" x2=".15" y2="1"><stop stop-color="#64f1aa"/><stop offset="1" stop-color="#12a867"/></linearGradient>
+    <linearGradient id="lamp" x2=".8" y2="1"><stop stop-color="#fffde6"/><stop offset="1" stop-color="#ffbe51"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#11462d" stop-opacity=".32"/><stop offset="1" stop-color="#11462d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="90" cy="131" rx="89" ry="17" fill="url(#shade)"/>
+  <g stroke="#084c34" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path fill="#25845e" d="M10 98v8l80 37 80-37v-8L90 63Z"/>
+    <path fill="#ffe1ad" d="M10 98l80 37 80-37-80-37Z"/>
+    <path fill="url(#wall)" d="M10 98V42L90 6v55Z"/>
+    <path fill="#49ba86" d="M90 6l80 36v56L90 61Z"/>
+    <g transform="matrix(1 -.45 0 1 26 45)">
+      <rect width="40" height="33" rx="4" fill="#115843"/>
+      <path stroke="#e4ffe5" stroke-width="2" d="M20 1v31M1 17h38"/>
+      <path fill="#fff1ac" stroke="none" d="M12 4a6 6 0 1 0 5 8 6 6 0 0 1-5-8Z"/>
+      <path stroke="#fff8d9" stroke-width="2" d="M29 7v5m-2.5-2.5h5"/>
+      <path stroke="#fff9e2" d="M-2 34h44"/>
+    </g>
+    <path fill="#fff6d5" stroke-width="2.4" d="M29 99l51-23 64 29-51 23Z"/>
+    <path fill="#e9b265" stroke-width="2" d="M26 91h12l-2 3h-8Z"/>
+    <path d="M32 92V70"/>
+    <path fill="url(#lamp)" d="M19 72l6-15q7-3 14 0l6 15q-13 6-26 0Z"/>
+    <path fill="#18724f" d="M61 75l34-16 62 28-1 12-35 16-60-27Z"/>
+    <path fill="url(#seat)" d="M86 65l1-21q1-8 10-4l55 25q7 3 6 10l-1 18Z"/>
+    <path fill="#9af4bf" stroke-width="2.4" d="M62 78l28-13 60 27-29 13Z"/>
+    <path fill="none" stroke-width="2.3" d="M119 78l2-25m-2 25L91 91"/>
+    <path fill="url(#seat)" d="M58 84V73q0-4 5-6l19-9q8-3 9 4v6L69 79v10Z"/>
+    <path fill="url(#lamp)" stroke-width="2.4" d="M87 69l5-15 15 6-4 16Z"/>
+    <path fill="url(#seat)" d="M116 111V98q0-4 5-6l26-12q9-3 10 5v14l-34 16Z"/>
+    <path stroke="#aaffd0" stroke-width="2.2" d="M122 98l27-12"/>
+    <path stroke-width="3.6" d="M65 108v6m23-6v6"/>
+    <ellipse cx="76" cy="104" rx="18" ry="8" fill="url(#lamp)" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -110,6 +110,7 @@ const portfolioLocale=(()=>{
   "Visit website": "Voir le site",
   "I’m giving an AI team a home. It’s a little anime house where the agents live together as an idol group.": "Je construis une petite maison inspirée des dessins animés japonais. Mes agents d’IA y vivent ensemble et forment un groupe d’idoles.",
   "I’m building a trip planner that starts with the food. It pairs Anthony Bourdain’s stops with places in the Michelin Guide.": "Je crée un outil qui planifie les voyages autours des adresses d’Anthony Bourdain et celles du Guide Michelin.",
+  "I built a 3D apartment so you can try a new layout without lifting the sofa.": "J’ai créé un appartement en 3D pour que tu puisses tout réaménager sans soulever le canapé.",
   "Planned": "À venir",
   "EVPN & VXLAN": "EVPN et VXLAN",
   "Next on my list is a set of Containerlab experiments with EVPN and VXLAN.": "Je prévois une série d’expériences sur EVPN et VXLAN avec Containerlab.",

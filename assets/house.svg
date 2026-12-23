@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="150" viewBox="0 0 180 150">
+  <title>A little blue house with music in the attic</title>
+  <defs>
+    <linearGradient id="house-roof" x2=".3" y2="1">
+      <stop stop-color="#6dd8a9"/><stop offset=".55" stop-color="#30b777"/><stop offset="1" stop-color="#147245"/>
+    </linearGradient>
+    <linearGradient id="house-side" x2=".3" y2="1">
+      <stop stop-color="#21744d"/><stop offset=".48" stop-color="#4ec68f"/><stop offset="1" stop-color="#218c59"/>
+    </linearGradient>
+    <linearGradient id="house-wall" x2=".1" y2="1">
+      <stop stop-color="#136f42"/><stop offset=".7" stop-color="#2eb776"/><stop offset="1" stop-color="#198a53"/>
+    </linearGradient>
+    <linearGradient id="house-night" x2=".3" y2=".95">
+      <stop stop-color="#07512d"/><stop offset="1" stop-color="#238958"/>
+    </linearGradient>
+    <linearGradient id="house-trim" x2="0" y2="1">
+      <stop stop-color="#fffef3"/><stop offset=".66" stop-color="#dbf1f4"/><stop offset="1" stop-color="#93cdb8"/>
+    </linearGradient>
+    <radialGradient id="house-light" cy=".3" r=".8">
+      <stop stop-color="#fffde9"/><stop offset=".5" stop-color="#ffdf99"/><stop offset="1" stop-color="#cd8760"/>
+    </radialGradient>
+    <radialGradient id="house-tree" cx=".26" cy=".24" r=".71">
+      <stop stop-color="#6bf7b8"/><stop offset=".55" stop-color="#23c476"/><stop offset="1" stop-color="#11693e"/>
+    </radialGradient>
+    <radialGradient id="house-shadow">
+      <stop stop-color="#00572c" stop-opacity=".48"/><stop offset="1" stop-color="#00572c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="house-shrub">
+      <rect x="-1.6" y="-15" width="3.2" height="16" rx="1.5" fill="#196a43"/>
+      <path d="M-10-17Q-9-34 0-39Q8-35 11-16Q11-5 0-6Q-12-6-10-17" fill="url(#house-tree)"/>
+      <path d="M-5-17Q-1-9 0-8M5-21Q5-17 0-14M0-4V-29" fill="none" stroke="#187448" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="91" cy="136" rx="88" ry="11" fill="url(#house-shadow)"/>
+  <!-- Chimney and the shadowed east wall -->
+  <path d="M115 43V15H136V48Z" fill="#399c6e"/>
+  <path d="M115 43V15H128V48Z" fill="#70c4a0"/>
+  <rect x="112" y="12" width="27" height="7" rx="2" fill="url(#house-night)"/>
+  <rect x="112" y="11" width="23" height="4" rx="2" fill="#84e6bd"/>
+  <path d="M138 61L155 54V126Q155 130 138 134Z" fill="url(#house-side)"/>
+  <path d="M145 80L151 77V105L145 108Z" fill="url(#house-light)" stroke="#105c37" stroke-width="2"/>
+  <path d="M145 94L151 91" stroke="#268357" stroke-width="1.8"/>
+  <path d="M27 133V55L84 10L141 55V133Z" fill="url(#house-wall)" stroke="#0f5634" stroke-width="2"/>
+  <path d="M32 59L84 20L136 59V65H32Z" fill="url(#house-night)"/>
+  <!-- Curved eaves and attic -->
+  <path d="M81 8Q84 5 88 5L101 4Q106 4 109 7L167 55Q173 62 165 64L155 67Z" fill="url(#house-roof)" stroke="#147144" stroke-width="2.2"/>
+  <path d="M88 7L101 6Q105 6 109 10L166 57" fill="none" stroke="#84e5bc" stroke-width="2.5"/>
+  <path d="M16 64L84 12L151 65" fill="none" stroke="#0c5230" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 61L84 9L151 62" fill="none" stroke="url(#house-trim)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="45" r="18" fill="#084628"/>
+  <circle cx="84" cy="44" r="15.5" fill="url(#house-light)" stroke="#fff5db" stroke-width="2.4"/>
+  <g fill="#14834d">
+    <path d="M78 50V38L91 35V48H88V41L81 43V50Z"/>
+    <ellipse cx="77" cy="51" rx="4.2" ry="3.5" transform="rotate(-20 77 51)"/>
+    <ellipse cx="87" cy="48" rx="4.2" ry="3.5" transform="rotate(-20 87 48)"/>
+  </g>
+  <!-- Two rooms joined by a staircase -->
+  <rect x="33" y="68" width="102" height="60" rx="3" fill="#095731"/>
+  <rect x="36" y="71" width="46" height="52" rx="2" fill="url(#house-light)"/>
+  <rect x="87" y="71" width="45" height="52" rx="2" fill="url(#house-light)"/>
+  <path d="M33 66H135M84 68V127" stroke="#88d6b7" stroke-width="3"/>
+  <path d="M36 113H82V123H36ZM87 113H132V123H87Z" fill="#cc8d62"/>
+  <path d="M58 70V78" stroke="#403859" stroke-width="2.3"/>
+  <circle cx="58" cy="83" r="5" fill="#fffbed"/>
+  <path d="M50 83Q51 76 58 76T66 83Z" fill="#2d9564"/>
+  <path d="M46 114v6m25-6v6" stroke="#392e39" stroke-width="3"/>
+  <rect x="42" y="94" width="32" height="19" rx="6" fill="#30b878"/>
+  <rect x="45" y="106" width="27" height="9" rx="3" fill="#71e4b1"/>
+  <rect x="39" y="102" width="8" height="14" rx="3" fill="#13844d"/>
+  <rect x="69" y="102" width="8" height="14" rx="3" fill="#13844d"/>
+  <rect x="49" y="97" width="9" height="9" rx="2" transform="rotate(-13 53 101)" fill="#d1f7f0"/>
+  <path d="M91 96H129M95 97V116M125 97V116" stroke="#315446" stroke-width="4" stroke-linecap="round"/>
+  <rect x="93" y="78" width="21" height="15" rx="2" fill="#18603e"/>
+  <rect x="95" y="80" width="17" height="10" rx="1" fill="#a0f7d5"/>
+  <path d="M103 92V95M120 95V86" stroke="#215e41" stroke-width="3"/>
+  <path d="M115 87L118 79H125L128 87Z" fill="#30a86f"/>
+  <path d="M88 122H124V117H114V112H104V107H94V102H88Z" fill="#17794a"/>
+  <path d="M88 102H94V107H104V112H114V117H124" fill="none" stroke="#c7f7ea" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="20" y="126" width="126" height="10" rx="4" fill="url(#house-night)"/>
+  <rect x="20" y="125" width="126" height="5" rx="2.5" fill="url(#house-trim)"/>
+  <use xlink:href="#house-shrub" x="21" y="135"/>
+  <use xlink:href="#house-shrub" transform="translate(155 134) scale(1.15)"/>
+  <ellipse cx="14" cy="132" rx="9" ry="6" fill="url(#house-tree)"/>
+  <ellipse cx="164" cy="131" rx="10" ry="8" fill="url(#house-tree)"/>
+  <ellipse cx="146" cy="132" rx="11" ry="7" fill="url(#house-tree)"/>
+</svg>

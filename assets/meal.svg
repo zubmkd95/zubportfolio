@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="150" viewBox="0 0 180 150">
+ <title>A blue bowl of ramen and a flight trail</title>
+ <defs>
+  <radialGradient id="meal-shadow">
+   <stop stop-color="#076235" stop-opacity=".5"/><stop offset="1" stop-color="#076235" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="meal-blue" cx=".28" cy=".18" r=".81">
+   <stop stop-color="#70f7ba"/><stop offset=".32" stop-color="#25de85"/><stop offset=".75" stop-color="#11a85e"/><stop offset=".9" stop-color="#0d7442"/><stop offset="1" stop-color="#2d875d"/>
+  </radialGradient>
+  <linearGradient id="meal-ceramic" x2="1" y2=".1">
+   <stop stop-color="#4db787"/><stop offset=".24" stop-color="#bcf7e4"/><stop offset=".75" stop-color="#31a76f"/><stop offset="1" stop-color="#147547"/>
+  </linearGradient>
+  <linearGradient id="meal-chop" x2=".08" y2=".98">
+   <stop stop-color="#df8a47"/><stop offset=".54" stop-color="#ffd08f"/><stop offset="1" stop-color="#ac5523"/>
+  </linearGradient>
+  <radialGradient id="meal-broth">
+   <stop stop-color="#ffe291"/><stop offset=".65" stop-color="#fca24c"/><stop offset="1" stop-color="#bb5a28"/>
+  </radialGradient>
+  <radialGradient id="meal-egg" cx=".38" cy=".23" r=".78">
+   <stop stop-color="#fffef1"/><stop offset=".72" stop-color="#fff7df"/><stop offset="1" stop-color="#d7b894"/>
+  </radialGradient>
+  <radialGradient id="meal-yolk" cx=".32" cy=".25" r=".86">
+   <stop stop-color="#fff394"/><stop offset=".5" stop-color="#ffb42f"/><stop offset="1" stop-color="#ed6016"/>
+  </radialGradient>
+  <clipPath id="meal-rim"><ellipse cx="87" cy="78" rx="64" ry="17.5"/></clipPath>
+ </defs>
+ <!-- A flight over the steam -->
+ <path d="M10 53C7 33 24 26 34 31S32 47 25 42S28 25 46 20" fill="none" stroke="#3fb37d" stroke-width="2.7" stroke-dasharray="2.2 6" stroke-linecap="round"/>
+ <path d="M45 17L52 18L60 12L46 7L50 4L69 8L77 4Q84 2 83 7Q82 10 74 14L68 17L62 34L58 36L59 21L51 24L46 26L41 19Z" fill="#14ad62"/>
+ <path d="M44 53C35 44 52 43 45 35M69 56C63 47 78 46 73 32M88 55C93 48 80 44 89 35" fill="none" stroke="#7fc5a9" stroke-width="4.6" stroke-linecap="round"/>
+ <ellipse cx="88" cy="137" rx="60" ry="10" fill="url(#meal-shadow)"/>
+ <!-- Glazed porcelain, foot and inner rim -->
+ <path d="M59 120V132C60 142 113 142 115 132V120Z" fill="url(#meal-ceramic)" stroke="#0a703e" stroke-width="2.6"/>
+ <path d="M18 78C22 147 152 147 156 78Z" fill="url(#meal-blue)" stroke="#0f7342" stroke-width="2.6"/>
+ <path d="M30 98C48 121 125 121 144 98" stroke="#bbf7e3" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M55 119Q87 134 119 119" stroke="#84f7c5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="87" cy="78" rx="70" ry="21.3" fill="url(#meal-ceramic)" stroke="#10663c" stroke-width="2.1"/>
+ <ellipse cx="87" cy="77" rx="69" ry="20" fill="#f5f9ff"/>
+ <ellipse cx="87" cy="78" rx="64" ry="17.5" fill="url(#meal-broth)" stroke="#5ebd93" stroke-width="2.5"/>
+ <g clip-path="url(#meal-rim)" fill="none" stroke="#ffeaa6" stroke-width="3.8">
+  <path d="M17 80C29 63 44 94 66 74S101 95 120 76Q134 58 151 79"/>
+  <path d="M21 90C39 69 39 102 61 87S100 108 119 87Q134 76 148 84"/>
+  <path d="M33 91C57 74 57 101 82 81S120 97 130 78Q136 68 148 73"/>
+  <path d="M47 72Q67 60 75 72T102 68Q118 56 134 72"/>
+ </g>
+ <g fill="#135636" stroke="#0f4c2e" stroke-linejoin="round" stroke-width="2">
+  <path d="M38 77L25 53L44 44L59 72Z"/>
+  <path d="M49 71L46 47L65 45L69 70Z" fill="#216e49"/>
+ </g>
+ <path d="M32 56L39 68M39 53L45 64M52 52L55 62M60 51L62 62" stroke="#448a6b" stroke-width="2.7" stroke-linecap="round"/>
+ <!-- Chopsticks and noodles -->
+ <g stroke="#8a481e" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M90 68L147 3Q150 0 154 6L93 71Z" fill="url(#meal-chop)"/>
+  <path d="M98 72L168 23Q173 22 174 29L100 76Z" fill="url(#meal-chop)"/>
+ </g>
+ <path d="M132 21L148 4Q151 0 154 6L137 25ZM149 36L168 23Q173 22 174 29L153 42Z" fill="#159255"/>
+ <path d="M136 17L141 21M154 33L158 38" stroke="#b4f7e0" stroke-width="2.4"/>
+ <path d="M108 64Q130 49 138 72Q137 86 102 83Z" fill="#c16642" stroke="#963f28" stroke-width="1.8"/>
+ <path d="M112 69Q129 58 131 71T111 76Q121 64 125 73" fill="none" stroke="#ffcca0" stroke-width="3.6" stroke-linecap="round"/>
+ <path d="M69 87Q96 74 92 62Q89 52 98 54T103 68Q96 85 110 87M82 87Q96 82 97 71L98 59" fill="none" stroke="#ffda78" stroke-width="4.5" stroke-linecap="round"/>
+ <g transform="translate(58 71) rotate(-21)">
+  <ellipse rx="24" ry="16.5" fill="url(#meal-egg)" stroke="#c08850" stroke-width="1.6"/>
+  <ellipse cx="4" cy=".3" rx="12" ry="10" fill="url(#meal-yolk)"/>
+  <path d="M-3 0Q-2-5 4-5" stroke="#fff6ca" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+ </g>
+ <g fill="#2b6c4e">
+  <ellipse cx="86" cy="84" rx="3.5" ry="2.3"/><ellipse cx="76" cy="88" rx="3" ry="2.2"/>
+  <ellipse cx="116" cy="87" rx="4" ry="2.2"/><ellipse cx="80" cy="77" rx="3.4" ry="2.2"/>
+ </g>
+</svg>

@@ -402,13 +402,16 @@ nav a:hover,nav a:focus-visible{background:#36ff8215}
 @media(max-width:800px),(max-aspect-ratio:11/10){
  .masthead{pointer-events:none}
  .masthead>*{pointer-events:auto}
- .travel .enter{display:flex;align-items:center;gap:.5em;left:auto;right:calc(var(--gutter) + 52px);top:9px;min-height:44px;transform:none;letter-spacing:-.015em;font:500 12px/1.2 var(--mono)}
- .enter svg,.enter br{display:none}
- .travel .enter::before{content:'↑';font:18px/1 system-ui}
- 
- 
+ /* Keep the desktop cue beside the avatar, even when the intro limits its height. */
+ .travel .enter{
+   --portrait-height:min(133.333vw,100% - var(--intro-space,310px));
+   display:grid;place-items:center;left:75%;top:max(43%,100% - .84 * var(--portrait-height));
+   width:22%;max-width:5.2em;min-height:44px;padding:4px 0;
+   font-size:clamp(13px,4.25vw,24px);text-align:center;text-wrap:balance;
+ }
+ .travel .enter:lang(fr){width:23.5%;max-width:6.1em;font-size:clamp(12px,3.8vw,22px)}
+ .travel .enter svg{width:min(5.4em,12.5svh);top:95%;right:27%;rotate:-49deg;pointer-events:none}
 }
-@media(max-width:360px){.travel .enter{font-size:11px;right:calc(var(--gutter) + 44px)}}
 @media(forced-colors:active){.hero .btn.primary{border:1px solid ButtonText}.wires{display:none}}
 /* The network lights the space around the copy. The same field continues through both learning sections. */
 .services,.learning-field{
@@ -563,11 +566,6 @@ nav a:hover,nav a:focus-visible{background:#36ff8215}
 @media(max-width:800px),(max-aspect-ratio:11/10){
  .reading .letter{font-size:min(6.8vw,4.55svh,2.85rem)}
  .masthead .lang-switch{margin-right:6px;padding-inline:4px}
- .travel .enter{right:auto;left:calc(var(--gutter) + 75px);font-size:11px;padding-inline:4px;line-height:1.15;max-width:calc(100vw - var(--gutter) * 2 - 210px)}
- .travel .enter br{display:block}
- .travel .enter::before{content:"↓"}
- .travel .enter:lang(fr){font-size:10.5px}
- .travel .enter span{white-space:nowrap}
  .xp-task{gap:0;font-size:12px}
  .start{font-size:16px;min-width:0;padding-inline:10px 15px}
  .task-name{min-width:0;max-width:41vw;line-height:2.1}
@@ -590,8 +588,6 @@ nav a:hover,nav a:focus-visible{background:#36ff8215}
  .legend{gap:.45em}
 }
 @media(max-width:370px){
- .travel .enter{left:calc(var(--gutter) + 61px);font-size:10.3px;gap:2px}
- .travel .enter:lang(fr){font-size:9.7px}
  .masthead .lang-switch{gap:2px;margin-right:1px}
  .travel .pages .desk article{grid-template-columns:minmax(0,1fr)}
  .travel .pages .desk article>:is(img,.lab){max-width:100px;margin:0}

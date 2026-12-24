@@ -273,7 +273,7 @@
         <p class="kicker">Personal projects</p>
         <h2 id="studio-title">Also on <em>my desk.</em></h2>
         <div class="desk">
-          <article id="hwaiting">
+          <article class="desk-project" id="hwaiting">
             <img alt="" width="180" height="150" loading="lazy" src="./assets/house.svg">
             <div>
               <a class="desk-link" href="https://www.hwait.ing/" target="_blank" rel="noopener noreferrer">
@@ -282,8 +282,17 @@
               </a>
               <p>I’m giving an AI team a home. It’s a little anime house where the agents live together as an idol group.</p>
             </div>
+            <details class="build-notes">
+              <summary><span>How I built it</span><span class="sr-only"> — hwAIting</span></summary>
+              <ul role="list">
+                <li><strong>Model routing</strong> <span>I can pair each companion with ChatGPT, Claude, Gemini or a model running locally or in the cloud.</span></li>
+                <li><strong>Multi-agent chat</strong> <span>An @mention brings a second agent into the same conversation. The thread and attachments follow you into the house.</span></li>
+                <li><strong>Terminal multiplexing</strong> <span>One agent can run tests while another works in a separate terminal. You can check either one as it runs.</span></li>
+                <li><strong>Session recovery</strong> <span>Close the terminal view and reconnect to a running job later. If a task stops, you can review it before retrying.</span></li>
+              </ul>
+            </details>
           </article>
-          <article id="table-for-miles">
+          <article class="desk-project" id="table-for-miles">
             <img alt="" width="180" height="150" loading="lazy" src="./assets/meal.svg">
             <div>
               <a class="desk-link" href="https://tableformiles.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -292,8 +301,17 @@
               </a>
               <p>I’m building a trip planner that starts with the food. It pairs Anthony Bourdain’s stops with places in the Michelin Guide.</p>
             </div>
+            <details class="build-notes">
+              <summary><span>How I built it</span><span class="sr-only"> — Table for Miles</span></summary>
+              <ul role="list">
+                <li><strong>Itinerary planning</strong> <span>I turn a few words about dates, budget and favourite foods into a day-by-day plan in your browser.</span></li>
+                <li><strong>Restaurant ranking</strong> <span>Want to swap lunch? I rank nearby spots by dish, cuisine and budget while keeping your time and notes.</span></li>
+                <li><strong>Street routing</strong> <span>I trace walking or driving routes between meals and estimate travel time when route data is available.</span></li>
+                <li><strong>Hotel matching</strong> <span>I rank hotels by distance, giving extra weight to the first and last stops of each day.</span></li>
+              </ul>
+            </details>
           </article>
-          <article id="livingspace">
+          <article class="desk-project" id="livingspace">
             <img alt="" width="180" height="150" loading="lazy" src="./assets/livingspace.svg">
             <div>
               <a class="desk-link" href="https://livingspace-lake.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -302,6 +320,17 @@
               </a>
               <p>I built a 3D apartment so you can try a new layout without lifting the sofa.</p>
             </div>
+            <details class="build-notes">
+              <summary><span>How I built it</span><span class="sr-only"> — LivingSpace</span></summary>
+              <ul role="list">
+                <li><strong>Computer vision</strong> <span>I sample frames from a video so the scan can compare the same room from different angles.</span></li>
+                <li><strong>Edge AI</strong> <span>I run TensorFlow.js in a web worker to detect furniture on your device. The quick scan keeps your photos in your browser.</span></li>
+                <li><strong>Multimodal AI inference</strong> <span>With your permission, Gemma 4 interprets photos or video frames to estimate a floor plan.</span></li>
+                <li><strong>Cloud GPU orchestration</strong> <span>I spin up a RunPod GPU for deeper scans and schedule automatic shutdown. If it’s busy, the browser can still draft a room.</span></li>
+                <li><strong>Interactive 3D rendering</strong> <span>I use Three.js to turn the floor plan into a furnished apartment you can edit and walk through.</span></li>
+                <li><strong>Game mechanics</strong> <span>Move the sofa, switch cameras and walk around it. Collision detection follows the new layout.</span></li>
+              </ul>
+            </details>
           </article>
           <article id="smu-rag">
             <img alt="" width="180" height="150" loading="lazy" src="./assets/rag.svg">

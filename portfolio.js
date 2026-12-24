@@ -108,6 +108,35 @@ const portfolioLocale=(()=>{
   "my desk.": "mon bureau.",
   "In development": "En développement",
   "Visit website": "Voir le site",
+  "How I built it": "Côté technique",
+  "Model routing": "Routage des modèles",
+  "I can pair each companion with ChatGPT, Claude, Gemini or a model running locally or in the cloud.": "Je relie chaque compagnon de bureau à ChatGPT, à Claude, à Gemini ou à un modèle local ou hébergé.",
+  "Multi-agent chat": "Discussion entre agents",
+  "An @mention brings a second agent into the same conversation. The thread and attachments follow you into the house.": "Une @mention invite un autre agent dans la conversation. Tu retrouves le fil et les pièces jointes dans la maison.",
+  "Terminal multiplexing": "Multiplexage de terminaux",
+  "One agent can run tests while another works in a separate terminal. You can check either one as it runs.": "Un agent peut lancer des tests pendant qu’un autre travaille dans son propre terminal. Tu peux suivre les deux en direct.",
+  "Session recovery": "Reprise de session",
+  "Close the terminal view and reconnect to a running job later. If a task stops, you can review it before retrying.": "Tu peux te reconnecter à une tâche en cours ou voir où une tâche s’est arrêtée avant de la relancer.",
+  "Itinerary planning": "Planification d’itinéraires",
+  "I turn a few words about dates, budget and favourite foods into a day-by-day plan in your browser.": "À partir de tes dates, de ton budget et de tes plats préférés, je crée un itinéraire jour par jour dans ton navigateur.",
+  "Restaurant ranking": "Classement des restaurants",
+  "Want to swap lunch? I rank nearby spots by dish, cuisine and budget while keeping your time and notes.": "Envie de changer de resto pour le dîner? Je classe les adresses proches selon le plat, la cuisine et le budget, en gardant l’heure et tes notes.",
+  "Street routing": "Calcul des trajets",
+  "I trace walking or driving routes between meals and estimate travel time when route data is available.": "Je trace les trajets à pied ou en voiture entre les repas et j’estime leur durée quand les données sont disponibles.",
+  "Hotel matching": "Choix de l’hébergement",
+  "I rank hotels by distance, giving extra weight to the first and last stops of each day.": "Je classe les hôtels par distance en donnant plus de poids au premier et au dernier arrêt de chaque journée.",
+  "Computer vision": "Vision par ordinateur",
+  "I sample frames from a video so the scan can compare the same room from different angles.": "J’extrais des images d’une vidéo pour comparer plusieurs angles de la même pièce.",
+  "Edge AI": "IA embarquée",
+  "I run TensorFlow.js in a web worker to detect furniture on your device. The quick scan keeps your photos in your browser.": "J’utilise TensorFlow.js en arrière-plan pour détecter les meubles sur ton appareil. Avec l’analyse rapide, tes photos restent dans ton navigateur.",
+  "Multimodal AI inference": "Inférence multimodale",
+  "With your permission, Gemma 4 interprets photos or video frames to estimate a floor plan.": "Avec ton accord, Gemma 4 analyse tes photos ou des images de ta vidéo pour estimer le plan de l’appartement.",
+  "Cloud GPU orchestration": "Orchestration de GPU dans le nuage",
+  "I spin up a RunPod GPU for deeper scans and schedule automatic shutdown. If it’s busy, the browser can still draft a room.": "Je démarre un GPU sur RunPod à la demande et je programme son arrêt automatique. Si le GPU est occupé, le navigateur peut quand même créer une ébauche.",
+  "Interactive 3D rendering": "Rendu 3D interactif",
+  "I use Three.js to turn the floor plan into a furnished apartment you can edit and walk through.": "Avec Three.js, je transforme le plan en appartement meublé que tu peux modifier et visiter.",
+  "Game mechanics": "Mécaniques de jeu",
+  "Move the sofa, switch cameras and walk around it. Collision detection follows the new layout.": "Change de caméra et déplace le canapé. La détection des collisions suit le nouvel aménagement, alors il faut contourner le canapé.",
   "I’m giving an AI team a home. It’s a little anime house where the agents live together as an idol group.": "Je construis une petite maison inspirée des dessins animés japonais. Mes agents d’IA y vivent ensemble et forment un groupe d’idoles.",
   "I’m building a trip planner that starts with the food. It pairs Anthony Bourdain’s stops with places in the Michelin Guide.": "Je crée un outil qui planifie les voyages autours des adresses d’Anthony Bourdain et celles du Guide Michelin.",
   "I built a 3D apartment so you can try a new layout without lifting the sofa.": "J’ai créé un appartement en 3D pour que tu puisses tout réaménager sans soulever le canapé.",
@@ -297,6 +326,51 @@ const portfolioLocale=(()=>{
   try{if(localStorage.getItem('zub.language')==='fr')apply(true,false)}catch{}
   return {t,get language(){return root.lang}};
 })();
+// A mouse can preview a project. Touch, keyboard and clicks use the native disclosure.
+document.querySelectorAll('.build-notes').forEach(notes=>{
+  const project=notes.closest('article');
+  const summary=notes.querySelector('summary');
+  let timer,preview=false,dismissed=false;
+  const cancel=()=>{clearTimeout(timer);timer=0};
+  project.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||event.buttons||timer||notes.open||dismissed)return;
+    const start=scrollY;
+    timer=setTimeout(()=>{
+      timer=0;
+      if(start!==scrollY||!project.matches(':hover')||notes.open)return;
+      preview=true;
+      notes.open=true;
+    },160);
+  },{passive:true});
+  project.addEventListener('pointerleave',event=>{
+    if(event.pointerType!=='mouse')return;
+    cancel();
+    dismissed=false;
+    if(!preview)return;
+    preview=false;
+    // If the pointer has reached the next project, keep it under the pointer.
+    const bottom=project.getBoundingClientRect().bottom;
+    if(event.clientY>=bottom-1){
+      notes.classList.add('snap');
+      notes.open=false;
+      const shift=project.getBoundingClientRect().bottom-bottom;
+      if(shift)window.scrollBy({top:shift,behavior:'instant'});
+      notes.classList.remove('snap');
+    }else notes.open=false;
+  });
+  summary.addEventListener('click',()=>{
+    cancel();
+    preview=false;
+    dismissed=notes.open;
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||!(preview||project.contains(document.activeElement)||project.matches(':hover')))return;
+    cancel();
+    dismissed=true;
+    preview=false;
+    notes.open=false;
+  });
+});
 // Each network is drawn from a seeded pattern. It contains no network inventory.
 document.querySelectorAll('canvas.wires').forEach(function network(canvas){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');

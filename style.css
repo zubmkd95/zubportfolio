@@ -668,3 +668,73 @@ nav a:hover,nav a:focus-visible{background:#36ff8215}
 }
 
 picture.art{display:contents}
+
+/* Project notes unfold below the intro. The illustration and link stay put. */
+.pages .desk article.desk-project{row-gap:0;padding-bottom:1.6rem}
+.build-notes{grid-column:2;min-width:0;margin-top:.25rem}
+.build-notes summary{
+  position:relative;width:fit-content;min-height:44px;padding:.5rem .4rem .5rem 0;
+  gap:.6rem;font:600 .86rem/1.35 var(--mono);letter-spacing:.005em;color:#065e34;
+}
+.build-notes summary::before{
+  content:"";box-sizing:border-box;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(currentColor 0 0) center/10px 2px no-repeat;
+  border:1px solid #13734693;transition:background-color .18s,color .18s;
+}
+.build-notes summary::after,.build-notes[open] summary::after{
+  content:"";position:absolute;left:9px;width:2px;height:10px;background:currentColor;
+  transition:transform .2s;
+}
+.build-notes summary:hover::before{background-color:#c5f9d8}
+.build-notes[open] summary::after{transform:scaleY(0)}
+.build-notes[open] summary::before{background-color:#086839;color:#e1ffeb}
+.build-notes ul{
+  list-style:none;padding:.65rem 0 .9rem 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(1.4rem,3.5vw,4rem);row-gap:1.2rem;max-width:62rem;
+}
+.build-notes li{
+  position:relative;padding-left:1.15rem;overflow-wrap:anywhere;
+  color:#314e3f;font-size:clamp(.945rem,1.12vw,1.125rem);line-height:1.48;letter-spacing:-.01em;
+}
+.build-notes strong{display:block;margin-bottom:.18em;font-weight:650;letter-spacing:-.021em;color:var(--ink)}
+.build-notes li::before,.build-notes li::after{content:"";position:absolute;left:0;top:.73em}
+.build-notes li::before{height:calc(100% + 1.2rem);width:1px;background:#76b693}
+.build-notes li:nth-last-child(-n+2)::before{display:none}
+.build-notes li::after{
+  width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;
+  background:#0a9950;border:2px solid #f7f7f1;box-shadow:0 0 0 1px #208551;
+}
+@media(max-width:920px){
+  .build-notes ul{grid-template-columns:1fr}
+  .build-notes li:nth-last-child(2)::before{display:block}
+}
+@media(max-width:640px){
+  .build-notes{grid-column:1/-1;margin-top:.7rem}
+  .build-notes ul{padding-top:.5rem}
+}
+/* Leave the floating chapter control beside the text on narrow screens. */
+@media(max-width:900px),(max-aspect-ratio:11/10){
+  .travel .build-notes ul{padding-inline-end:max(1rem,calc(60px - 5.2vw))}
+}
+@media(max-width:640px){
+  :root:not(.travel) .build-notes ul{padding-inline-end:max(0px,calc(61px - 6.2vw))}
+}
+@media(prefers-reduced-motion:no-preference){
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+    .build-notes::details-content{
+      interpolate-size:allow-keywords;block-size:0;overflow:clip;
+      transition:block-size .25s cubic-bezier(.22,.8,.26,1),content-visibility .25s allow-discrete;
+    }
+    .build-notes[open]::details-content{block-size:auto}
+    .build-notes.snap::details-content{transition:none}
+  }
+  .build-notes[open] li{animation:unfold-note .22s ease-out backwards}
+  .build-notes li:nth-child(n+3){animation-delay:.05s}
+  .build-notes li:nth-child(n+5){animation-delay:.1s}
+  @keyframes unfold-note{from{clip-path:inset(0 0 100% -1rem);transform:translateY(-4px)}to{clip-path:inset(0 0 0 -1rem)}}
+}
+@media(forced-colors:active){
+  .build-notes summary::before,.build-notes summary::after{display:none}
+  .build-notes summary{display:list-item;list-style:revert}
+  .build-notes li::after{background:CanvasText;border-color:CanvasText}
+}

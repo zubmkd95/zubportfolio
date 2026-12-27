@@ -32,7 +32,7 @@ let resumeUrl = liveResume;
 if (process.env.PORTFOLIO_RESUME_FILE || existsSync(input) || process.env.VERCEL_ENV === 'production') {
   const bytes = readFileSync(input);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),
-    '183a937bcf38a933ad1d4bc1a16c7b223406658bbc12fb14ab0a9c0e46ac703f', 'Unexpected Word résumé');
+    'c1ee4328bba17ccffbd3e8f05954e79d7a53d6c3493a8e82b913d5ba4852dda9', 'Expected the public résumé without a street address or phone number');
   resumeUrl = emit(resume, bytes);
   console.log('Verified Word résumé', bytes.length, 'bytes');
 }

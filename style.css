@@ -668,6 +668,20 @@ picture.art{display:contents}
 
 /* Project notes unfold below the intro. The illustration and link stay put. */
 .pages .desk article.desk-project{row-gap:0;padding-bottom:1.6rem}
+.project-download{
+  grid-column:2;display:grid;grid-template-columns:20px minmax(0,auto) auto;
+  align-items:center;column-gap:.6rem;min-height:44px;width:fit-content;max-width:100%;
+  margin-top:.55rem;color:#065e34;font:600 .86rem/1.35 var(--mono);text-decoration:none;
+}
+.project-download svg{width:20px}
+.project-download>span{text-decoration:underline;text-underline-offset:.22em}
+.project-download small{font:400 .78rem/1.4 var(--mono);color:#40564a}
+.project-download:is(:hover,:focus-visible)>span{text-decoration-thickness:2px}
+.project-download+.build-notes{margin-top:0}
+@media(max-width:920px){
+  .project-download{grid-template-columns:20px minmax(0,1fr);row-gap:.25rem;padding-block:.5rem}
+  .project-download small{grid-column:2}
+}
 .build-notes{grid-column:2;min-width:0;margin-top:.25rem}
 .build-notes summary{
   position:relative;width:fit-content;min-height:44px;padding:.5rem .4rem .5rem 0;
@@ -706,6 +720,7 @@ picture.art{display:contents}
   .build-notes li:nth-last-child(2)::before{display:block}
 }
 @media(max-width:640px){
+  .project-download{grid-column:1/-1;margin-top:.7rem}
   .build-notes{grid-column:1/-1;margin-top:.7rem}
   .build-notes ul{padding-top:.5rem}
 }

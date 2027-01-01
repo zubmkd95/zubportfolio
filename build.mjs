@@ -36,7 +36,19 @@ if (process.env.PORTFOLIO_RESUME_FILE || existsSync(input) || process.env.VERCEL
   resumeUrl = emit(resume, bytes);
   console.log('Verified Word résumé', bytes.length, 'bytes');
 }
-const before = text('index.html').replaceAll(liveResume, resumeUrl);
+// Serve only the reviewed standalone app. The developer ZIP includes private source.
+const pocket = 'downloads/PocketAI.exe';
+const livePocket = 'https://zubportfolio.vercel.app/' + pocket;
+const appInput = process.env.PORTFOLIO_POCKETAI_FILE || pocket;
+let pocketUrl = livePocket;
+if (process.env.PORTFOLIO_POCKETAI_FILE || existsSync(appInput) || process.env.VERCEL_ENV === 'production') {
+  const bytes = readFileSync(appInput);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),
+    'd44b0c13e2fd57d6a444ce480d5c856c664d768d957a38d6ab0a6645ec5989b6', 'Expected PocketAI 1.0 for Windows');
+  pocketUrl = emit(pocket, bytes);
+  console.log('Verified PocketAI', bytes.length, 'bytes');
+}
+const before = text('index.html').replaceAll(liveResume, resumeUrl).replaceAll(livePocket, pocketUrl);
 const scenes = script('scenes.js', text('scenes.js'));
 const app = text('portfolio.js').replaceAll('./scenes.js', scenes);
 assert(app.includes(scenes), 'The scene loader needs its production URL');
@@ -61,6 +73,8 @@ emit('assets/social.jpg', readFileSync('assets/social.jpg'));
 assert.equal((html.match(/<script src=/g) || []).length, 1);
 assert(html.includes(main) && html.includes(css));
 assert.equal(html.split('href="' + resumeUrl + '" download="resume___zubdomun(2).docx"').length - 1, 2);
+assert(html.includes('href="' + pocketUrl + '" download="PocketAI.exe"'));
+assert(html.includes('href="https://www.hwait.ing/downloads/hwAIting-Setup.exe?v=16" download="hwAIting-Setup.exe"'));
 assert(files.get(pdf).subarray(0, 5).toString() === '%PDF-');
 const anchorList = doc => Array.from(doc.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), m => m[1]);
 assert.deepEqual(anchorList(html), anchorList(before));
@@ -68,7 +82,7 @@ const poster = html.match(/<link rel="preload" as="image"[^>]*href="([^"]+)"/)?.
 assert(poster && html.includes('srcset="' + poster + '"'), 'Ensure the avatar uses its preload');
 for (const [, file] of html.matchAll(/(?:href|src|srcset)="\.\/([^"]+)"/g))
   assert(files.has(file), 'Missing local asset ' + file);
-for (const folder of ['dist/static', 'dist/assets']) mkdirSync(folder, {recursive: true});
+for (const folder of ['dist/static', 'dist/assets', 'dist/downloads']) mkdirSync(folder, {recursive: true});
 for (const [file, bytes] of files) writeFileSync('dist/' + file, bytes);
 
 const original = ['style.css','avatar.js','portfolio.js','scenes.js']

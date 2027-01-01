@@ -33,7 +33,7 @@
             <button class="lang-switch" type="button" aria-label="Switch to French"><span lang="en">EN</span><span lang="fr">FR</span></button>
             <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10h22M3 18h22"/></svg></button>
             <nav id="navigation" aria-label="Main">
-              <a href="#about">About</a><a href="#work">Work</a><a href="#studio">Side projects</a><a href="#github">GitHub</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+              <a href="#about">About</a><a href="#work">Work</a><a href="#studio">Projects</a><a href="#github">GitHub</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
             </nav>
           </header>
           <canvas class="wires" aria-hidden="true"></canvas>
@@ -105,7 +105,7 @@
       </div>
     </section>
 <!-- The project descriptions are separate from the controls for each interactive illustration. -->
-    <section class="theatre" aria-label="Projects">
+    <section class="theatre" aria-label="Work">
       <div class="booth" aria-hidden="true">
         <svg class="beam" preserveAspectRatio="none"><defs>
           <linearGradient id="ray" x1="0%" x2="100%" y1="60%" y2="15%"><stop stop-color="#e7fff2" stop-opacity=".58"/><stop offset="1" stop-color="#7bffaf" stop-opacity=".07"/></linearGradient>
@@ -268,10 +268,9 @@
       </article>
     </section>
 <!-- Independent projects. Each item has its own permanent in-page address. -->
-    <section class="studio pad" id="studio" data-chapter="Side projects" aria-labelledby="studio-title">
+    <section class="studio pad" id="studio" data-chapter="Projects" aria-labelledby="studio-title">
       <div class="container">
-        <p class="kicker">Personal projects</p>
-        <h2 id="studio-title">Also on <em>my desk.</em></h2>
+        <h2 id="studio-title"><em>Projects</em></h2>
         <div class="desk">
           <article class="desk-project" id="hwaiting">
             <img alt="" width="180" height="150" loading="lazy" src="./assets/house.svg">
@@ -329,6 +328,25 @@
                 <li><strong>Cloud GPU orchestration</strong> <span>I spin up a RunPod GPU for deeper scans and schedule automatic shutdown. If it’s busy, the browser can still draft a room.</span></li>
                 <li><strong>Interactive 3D rendering</strong> <span>I use Three.js to turn the floor plan into a furnished apartment you can edit and walk through.</span></li>
                 <li><strong>Game mechanics</strong> <span>Move the sofa, switch cameras and walk around it. Collision detection follows the new layout.</span></li>
+              </ul>
+            </details>
+          </article>
+          <article class="desk-project" id="bori">
+            <img alt="" width="180" height="150" loading="lazy" src="./assets/bori.svg">
+            <div>
+              <a class="desk-link" href="https://bori-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="kicker"><span>Visit website</span> <span aria-hidden="true">↗</span></span>
+                <h3>Bori</h3>
+              </a>
+              <p>I built Bori to watch Korean YouTube videos with English subtitles, even when the punchline only appears on screen.</p>
+            </div>
+            <details class="build-notes">
+              <summary><span>How I built it</span><span class="sr-only"> — Bori</span></summary>
+              <ul role="list">
+                <li><strong>Multimodal translation</strong> <span>I use Gemini to translate both the dialogue and the Korean text that pops up on screen.</span></li>
+                <li><strong>Subtitle timing</strong> <span>I keep the dialogue and on-screen text separate so each line can appear at the right moment.</span></li>
+                <li><strong>Quality checks</strong> <span>Bori flags repeated lines and gaps in the subtitles so I can replay those moments in the editor.</span></li>
+                <li><strong>Playback sync</strong> <span>Pair an Android TV with the web library to pick up where you left off.</span></li>
               </ul>
             </details>
           </article>
@@ -444,7 +462,7 @@
     <div class="start-panel" id="start-panel" hidden>
       <div><img src="./assets/zub.webp" alt="" width="180" height="188">Zubayr</div>
       <a href="#top">Home</a><a href="#about">About</a><a href="#practice">What I do</a><a href="#work">Work</a>
-      <a href="#studio">Side projects</a><a href="#github">GitHub</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#studio">Projects</a><a href="#github">GitHub</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
   </div>
   <a class="remote" aria-label="Go to About" title="About" href="#about"><span class="readout" aria-hidden="true">01</span><span class="wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span></a>

@@ -331,49 +331,10 @@ const portfolioLocale=(()=>{
   try{if(localStorage.getItem('zub.language')==='fr')apply(true,false)}catch{}
   return {t,get language(){return root.lang}};
 })();
-// A mouse can preview a project. Touch, keyboard and clicks use the native disclosure.
+// Native summary handles click, tap, Enter and Space. Moving the pointer never toggles notes.
 document.querySelectorAll('.build-notes').forEach(notes=>{
-  const project=notes.closest('article');
-  const summary=notes.querySelector('summary');
-  let timer,preview=false,dismissed=false;
-  const cancel=()=>{clearTimeout(timer);timer=0};
-  project.addEventListener('pointermove',event=>{
-    if(event.pointerType!=='mouse'||event.buttons||timer||notes.open||dismissed)return;
-    const start=scrollY;
-    timer=setTimeout(()=>{
-      timer=0;
-      if(start!==scrollY||!project.matches(':hover')||notes.open)return;
-      preview=true;
-      notes.open=true;
-    },160);
-  },{passive:true});
-  project.addEventListener('pointerleave',event=>{
-    if(event.pointerType!=='mouse')return;
-    cancel();
-    dismissed=false;
-    if(!preview)return;
-    preview=false;
-    // If the pointer has reached the next project, keep it under the pointer.
-    const bottom=project.getBoundingClientRect().bottom;
-    if(event.clientY>=bottom-1){
-      notes.classList.add('snap');
-      notes.open=false;
-      const shift=project.getBoundingClientRect().bottom-bottom;
-      if(shift)window.scrollBy({top:shift,behavior:'instant'});
-      notes.classList.remove('snap');
-    }else notes.open=false;
-  });
-  summary.addEventListener('click',()=>{
-    cancel();
-    preview=false;
-    dismissed=notes.open;
-  });
-  document.addEventListener('keydown',event=>{
-    if(event.key!=='Escape'||!(preview||project.contains(document.activeElement)||project.matches(':hover')))return;
-    cancel();
-    dismissed=true;
-    preview=false;
-    notes.open=false;
+  notes.addEventListener('keydown',event=>{
+    if(event.key==='Escape')notes.open=false;
   });
 });
 // Each network is drawn from a seeded pattern. It contains no network inventory.

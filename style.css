@@ -271,8 +271,9 @@ details p{padding:0 2% 1.5em 0;max-width:49ch;color:#374c40;font-size:clamp(1rem
 .studio h2{margin-top:.26em}
 .desk{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,76px)}
 .desk article{display:grid;grid-template-columns:clamp(95px,16vw,204px) auto;align-items:center;gap:5vw;padding-block:2.3rem;border-bottom:1px solid var(--line);scroll-margin-top:6vh}
-.desk img,.desk .lab{display:block;width:100%;height:auto;max-width:166px;margin:auto;transition:transform .35s cubic-bezier(.16,1.4,.3,1)}
-.desk article:hover :is(img,svg){transform:rotate(-5deg) translateY(-4px)}
+.desk picture.art{display:block;min-width:0}
+.desk img{display:block;width:100%;height:auto;max-width:166px;margin:auto;transition:transform .35s cubic-bezier(.16,1.4,.3,1)}
+.desk article:hover img{transform:rotate(-5deg) translateY(-4px)}
 .desk article:nth-child(2):hover img{transform:rotate(5deg) translateY(-4px)}
 .desk .kicker{color:#086639}
 .desk-link{display:block;width:fit-content;min-height:44px;text-decoration:none}
@@ -349,7 +350,7 @@ footer{position:absolute;bottom:0;left:max(8.5vw,24px);right:max(8.5vw,24px);jus
  .copy{padding-left:0}
  
 }
-@media(max-width:420px){.pad:not(.contact){padding-inline:6.2vw}.desk article{align-items:start}.desk article>img,.desk article>.lab{margin:1.1rem 0 0}.desk h3{font-size:1.83rem}.desk p{font-size:.97rem}.repo h3 a{font-size:1.28rem}.repo h3 span{font-size:.74rem}.repo>a{font-size:.82rem}.socials a{font-size:.91rem}}
+@media(max-width:420px){.pad:not(.contact){padding-inline:6.2vw}.desk article{align-items:start}.desk article img{margin:1.1rem 0 0}.desk h3{font-size:1.83rem}.desk p{font-size:.97rem}.repo h3 a{font-size:1.28rem}.repo h3 span{font-size:.74rem}.repo>a{font-size:.82rem}.socials a{font-size:.91rem}}
 /* More room on short screens and large text settings. */
 .film{min-height:326px}
 .glass{z-index:1}
@@ -373,7 +374,7 @@ footer{position:absolute;bottom:0;left:max(8.5vw,24px);right:max(8.5vw,24px);jus
 }
 @media(prefers-reduced-motion:reduce){
  #automation .notes>span,#esports .notes>span{display:none}
- .desk article:hover :is(img,svg){transform:none}
+ .desk article:hover img{transform:none}
  .remote:hover,.remote:active{transform:rotate(4deg)}
 }
 @media(forced-colors:active){.btn,.copy,.remote,.switcher{border:1px solid ButtonText}}
@@ -590,7 +591,7 @@ nav a:hover,nav a:focus-visible{background:#36ff8215}
 @media(max-width:370px){
  .masthead .lang-switch{gap:2px;margin-right:1px}
  .travel .pages .desk article{grid-template-columns:minmax(0,1fr)}
- .travel .pages .desk article>:is(img,.lab){max-width:100px;margin:0}
+ .travel .pages .desk article img{max-width:100px;margin:0}
  .travel .pages .areas summary{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){.travel .world{min-height:auto}}
@@ -722,7 +723,6 @@ picture.art{display:contents}
       transition:block-size .25s cubic-bezier(.22,.8,.26,1),content-visibility .25s allow-discrete;
     }
     .build-notes[open]::details-content{block-size:auto}
-    .build-notes.snap::details-content{transition:none}
   }
   .build-notes[open] li{animation:unfold-note .22s ease-out backwards}
   .build-notes li:nth-child(n+3){animation-delay:.05s}

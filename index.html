@@ -378,6 +378,26 @@
               </ul>
             </details>
           </article>
+          <article class="desk-project" id="pocketai">
+            <picture class="art">
+              <source type="image/avif" srcset="./assets/pocketai.avif">
+              <img alt="" width="180" height="150" loading="lazy" decoding="async" src="./assets/pocketai.webp">
+            </picture>
+            <div>
+              <span class="kicker">Windows app</span>
+              <h3>PocketAI</h3>
+              <p>I built PocketAI so I could carry my AI models and chats on a USB stick. Once it’s set up, I can chat without Wi-Fi.</p>
+            </div>
+            <details class="build-notes">
+              <summary><span>How I built it</span><span class="sr-only"> — PocketAI</span></summary>
+              <ul role="list">
+                <li><strong>Local inference</strong> <span>I built the Windows app in C# and use KoboldCpp to run the model on the PC.</span></li>
+                <li><strong>Model selection</strong> <span>PocketAI checks available system and graphics memory to suggest a model that fits.</span></li>
+                <li><strong>Resumable downloads</strong> <span>I added pause and resume for large downloads and SHA-256 checks to verify the files.</span></li>
+                <li><strong>Portable chat history</strong> <span>The app saves conversations as JSON files on the drive, so I can pick up a chat on another Windows PC.</span></li>
+              </ul>
+            </details>
+          </article>
           <article id="smu-rag">
             <picture class="art">
               <source type="image/avif" srcset="./assets/smu-rag.avif">

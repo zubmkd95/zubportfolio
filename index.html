@@ -396,13 +396,13 @@
             <a class="project-download" href="https://zubportfolio.vercel.app/downloads/PocketAI.exe" download="PocketAI.exe">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
               <span>Download for Windows<span class="sr-only"> — PocketAI</span></span>
-              <small>EXE · 132 KiB · Unsigned</small>
+              <small>v1.1 · EXE · 162 KiB · Unsigned</small>
             </a>
             <details class="build-notes">
               <summary><span>How I built it</span><span class="sr-only"> — PocketAI</span></summary>
               <ul role="list">
                 <li><strong>Local inference</strong> <span>I built the Windows app in C# and use KoboldCpp to run the model on the PC.</span></li>
-                <li><strong>Model selection</strong> <span>PocketAI checks available system and graphics memory to suggest a model that fits.</span></li>
+                <li><strong>Model and mode selection</strong> <span>PocketAI checks the PC’s memory and storage to recommend a model and a run mode. I can load it from USB, keep a copy on the PC or use a temporary copy for one session.</span></li>
                 <li><strong>Resumable downloads</strong> <span>I added pause and resume for large downloads and SHA-256 checks to verify the files.</span></li>
                 <li><strong>Portable chat history</strong> <span>The app saves conversations as JSON files on the drive, so I can pick up a chat on another Windows PC.</span></li>
               </ul>

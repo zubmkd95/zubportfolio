@@ -44,7 +44,7 @@ let pocketUrl = livePocket;
 if (process.env.PORTFOLIO_POCKETAI_FILE || existsSync(appInput) || process.env.VERCEL_ENV === 'production') {
   const bytes = readFileSync(appInput);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),
-    'd44b0c13e2fd57d6a444ce480d5c856c664d768d957a38d6ab0a6645ec5989b6', 'Expected PocketAI 1.0 for Windows');
+    '9c07ee1fecb80170bc93edf842b1b7c3833f7653b79e3ac2f873d4c46e6fd00c', 'Expected PocketAI 1.1 for Windows');
   pocketUrl = emit(pocket, bytes);
   console.log('Verified PocketAI', bytes.length, 'bytes');
 }
